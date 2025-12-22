@@ -40,14 +40,81 @@ cd mcp-sequential-thinking
 
 # Install dependencies with uv
 uv sync
+
+# Install with dev dependencies for testing
+uv sync --all-extras
 ```
 
 ## Usage
 
+### Running the Server
+
 ```bash
-# Run the server
+# Run with stdio transport (default, for local MCP clients)
 uv run mcp-sequential-thinking
+
+# Or using the FastMCP CLI
+uv run fastmcp run src/mcp_sequential_thinking/server.py:mcp
+
+# Run with HTTP transport for remote access
+uv run fastmcp run src/mcp_sequential_thinking/server.py:mcp --transport http --port 8000
 ```
+
+### Claude Desktop Configuration
+
+Add to your Claude Desktop config (`~/.config/claude/claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/mcp-sequential-thinking", "mcp-sequential-thinking"]
+    }
+  }
+}
+```
+
+### Programmatic Usage
+
+```python
+from mcp_sequential_thinking import create_server, ThoughtManager, InMemoryThoughtChainStore
+
+# Create a server with custom configuration
+store = InMemoryThoughtChainStore()
+server = create_server(name="My Thinking Server", store=store)
+
+# Run the server
+server.run()
+```
+
+## Development
+
+### Running Tests
+
+```bash
+# Run all tests
+uv run pytest
+
+# Run with verbose output
+uv run pytest -v
+
+# Run with coverage
+uv run pytest --cov=mcp_sequential_thinking
+
+# Run specific test file
+uv run pytest tests/test_thought_manager.py -v
+```
+
+### Code Quality
+
+The project follows Python best practices including:
+
+- **SOLID Principles**: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion
+- **Type Hints**: Full type annotations throughout
+- **Pydantic Models**: Validated data structures
+- **Async/Await**: Non-blocking I/O operations
+- **Dependency Injection**: Flexible component composition
 
 ## Project Structure
 
