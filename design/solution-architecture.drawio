@@ -1,0 +1,147 @@
+<mxfile host="65bd71144e">
+    <diagram id="sequential-thinking-architecture" name="Solution Architecture">
+        <mxGraphModel dx="1442" dy="718" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="&lt;font color=&quot;#6110da&quot;&gt;MCP Sequential Thinking Server - Solution Architecture&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="284" y="20" width="600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="client-layer" value="Client Layer" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="80" width="1090" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="claude" value="Claude Desktop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#080808;" parent="client-layer" vertex="1">
+                    <mxGeometry x="60" y="30" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="windsurf" value="Windsurf/Cascade" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#080808;" parent="client-layer" vertex="1">
+                    <mxGeometry x="220" y="30" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="cursor" value="Kiro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#080808;" parent="client-layer" vertex="1">
+                    <mxGeometry x="380" y="30" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="other-client" value="Other MCP Clients" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#080808;" parent="client-layer" vertex="1">
+                    <mxGeometry x="540" y="30" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="mcp-protocol" value="MCP Protocol&#10;(stdio / SSE / HTTP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontColor=#080808;" parent="client-layer" vertex="1">
+                    <mxGeometry x="760" y="30" width="280" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="server-layer" value="Server Layer" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="220" width="1090" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="fastmcp-server" value="FastMCP Server" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;startSize=30;fontColor=#080808;" parent="server-layer" vertex="1">
+                    <mxGeometry x="60" y="30" width="980" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="tools-group" value="MCP Tools" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;startSize=25;fontColor=#080808;" parent="fastmcp-server" vertex="1">
+                    <mxGeometry x="20" y="40" width="940" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-create" value="create_thought_chain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="10" y="35" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-add" value="add_thought" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="130" y="35" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-revise" value="revise_thought" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="230" y="35" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-delete" value="delete_thought" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="330" y="35" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-branch" value="branch_chain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="430" y="35" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-hypothesis" value="add_hypothesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="530" y="35" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-verify" value="verify_hypothesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="630" y="35" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool-get" value="get_chain&#10;summarize_chain&#10;list_chains" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=10;fontColor=#080808;" parent="tools-group" vertex="1">
+                    <mxGeometry x="740" y="35" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="core-layer" value="Core Layer" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="440" width="1090" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="thought-manager" value="Thought Manager" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;fontStyle=1;startSize=25;fontColor=#080808;" parent="core-layer" vertex="1">
+                    <mxGeometry x="60" y="30" width="300" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="tm-chain" value="Chain Operations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="thought-manager" vertex="1">
+                    <mxGeometry x="15" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tm-thought" value="Thought Operations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="thought-manager" vertex="1">
+                    <mxGeometry x="110" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tm-hypothesis" value="Hypothesis Operations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="thought-manager" vertex="1">
+                    <mxGeometry x="205" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="models" value="Pydantic Models" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;fontStyle=1;startSize=25;fontColor=#080808;" parent="core-layer" vertex="1">
+                    <mxGeometry x="400" y="30" width="300" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="model-chain" value="ThoughtChain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="models" vertex="1">
+                    <mxGeometry x="15" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="model-thought" value="Thought" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="models" vertex="1">
+                    <mxGeometry x="110" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="model-hypothesis" value="Hypothesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="models" vertex="1">
+                    <mxGeometry x="205" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="validators" value="Validators" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;fontStyle=1;startSize=25;fontColor=#080808;" parent="core-layer" vertex="1">
+                    <mxGeometry x="740" y="30" width="300" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="val-sequence" value="Sequence Validator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="validators" vertex="1">
+                    <mxGeometry x="15" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="val-chain" value="Chain Validator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="validators" vertex="1">
+                    <mxGeometry x="110" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="val-hypothesis" value="Hypothesis Validator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontColor=#080808;" parent="validators" vertex="1">
+                    <mxGeometry x="205" y="35" width="85" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="storage-layer" value="Storage Layer" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="620" width="1090" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="store-interface" value="BaseStore&#10;(Abstract Interface)" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;fontColor=#080808;" parent="storage-layer" vertex="1">
+                    <mxGeometry x="60" y="40" width="150" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="memory-store" value="MemoryStore&#10;(In-Memory Dict)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#080808;" parent="storage-layer" vertex="1">
+                    <mxGeometry x="300" y="30" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="file-store" value="FileStore&#10;(JSON Files)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#080808;" parent="storage-layer" vertex="1">
+                    <mxGeometry x="500" y="30" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite-store" value="SQLiteStore&#10;(Future)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;dashed=1;fontColor=#080808;" parent="storage-layer" vertex="1">
+                    <mxGeometry x="700" y="30" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="redis-store" value="RedisStore&#10;(Future)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;dashed=1;fontColor=#080808;" parent="storage-layer" vertex="1">
+                    <mxGeometry x="900" y="30" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;fontColor=#080808;" parent="1" source="mcp-protocol" target="fastmcp-server" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="900" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;fontColor=#080808;" parent="1" source="tools-group" target="thought-manager" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#666666;fontColor=#080808;" parent="1" source="thought-manager" target="store-interface" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;startSize=25;fontColor=#080808;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="780" width="500" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-implemented" value="Implemented" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontColor=#080808;" parent="legend" vertex="1">
+                    <mxGeometry x="20" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-planned" value="Planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontColor=#080808;" parent="legend" vertex="1">
+                    <mxGeometry x="140" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-future" value="Future" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;dashed=1;fontColor=#080808;" parent="legend" vertex="1">
+                    <mxGeometry x="260" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-external" value="External" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontColor=#080808;" parent="legend" vertex="1">
+                    <mxGeometry x="380" y="35" width="100" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
