@@ -5,18 +5,11 @@ tools to AI clients. It uses FastMCP for the server framework and
 follows the Dependency Injection pattern for flexibility.
 """
 
-from typing import Optional
 from uuid import UUID
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 
-from mcp_sequential_thinking.models import (
-    ChainListItem,
-    ChainSummary,
-    Hypothesis,
-    ThoughtChain,
-)
 from mcp_sequential_thinking.store import InMemoryThoughtChainStore, ThoughtChainStore
 from mcp_sequential_thinking.thought_manager import (
     ChainNotFoundError,
@@ -28,7 +21,7 @@ from mcp_sequential_thinking.thought_manager import (
 
 def create_server(
     name: str = "Sequential Thinking Server",
-    store: Optional[ThoughtChainStore] = None,
+    store: ThoughtChainStore | None = None,
 ) -> FastMCP:
     """Create and configure the FastMCP server.
 
@@ -51,7 +44,7 @@ def create_server(
         name=name,
         instructions="""
         This server provides structured sequential thinking capabilities.
-        
+
         Use these tools to:
         - Break down complex problems into manageable steps
         - Build chains of reasoning with create_thought_chain and add_thought
@@ -59,7 +52,7 @@ def create_server(
         - Explore alternative reasoning paths with branch_chain
         - Generate and verify hypotheses with add_hypothesis and verify_hypothesis
         - Get summaries of reasoning chains with summarize_chain
-        
+
         Start by creating a thought chain with a topic, then add thoughts sequentially.
         """,
     )
@@ -70,7 +63,7 @@ def create_server(
     )
     async def create_thought_chain(
         topic: str,
-        context: Optional[str] = None,
+        context: str | None = None,
     ) -> dict:
         """Create a new thought chain.
 
@@ -95,7 +88,7 @@ def create_server(
     async def add_thought(
         chain_id: str,
         thought: str,
-        step_number: Optional[int] = None,
+        step_number: int | None = None,
     ) -> dict:
         """Add a thought to an existing chain.
 
@@ -121,7 +114,9 @@ def create_server(
                 "last_thought": {
                     "step_number": last_thought.step_number,
                     "content": last_thought.content,
-                } if last_thought else None,
+                }
+                if last_thought
+                else None,
             }
         except ChainNotFoundError as e:
             raise ToolError(str(e))
@@ -246,7 +241,9 @@ def create_server(
                     "created_at": chain.metadata.created_at.isoformat(),
                     "updated_at": chain.metadata.updated_at.isoformat(),
                     "branches": [str(b) for b in chain.metadata.branches],
-                    "parent_chain_id": str(chain.metadata.parent_chain_id) if chain.metadata.parent_chain_id else None,
+                    "parent_chain_id": str(chain.metadata.parent_chain_id)
+                    if chain.metadata.parent_chain_id
+                    else None,
                 }
 
             return result
@@ -291,7 +288,7 @@ def create_server(
     async def branch_chain(
         chain_id: str,
         branch_from_step: int,
-        branch_name: Optional[str] = None,
+        branch_name: str | None = None,
     ) -> dict:
         """Create a branch from an existing chain.
 
@@ -330,7 +327,7 @@ def create_server(
     async def add_hypothesis(
         chain_id: str,
         hypothesis: str,
-        based_on_steps: Optional[list[int]] = None,
+        based_on_steps: list[int] | None = None,
     ) -> dict:
         """Add a hypothesis to a chain.
 
@@ -367,7 +364,7 @@ def create_server(
         chain_id: str,
         hypothesis_id: str,
         verified: bool,
-        evidence: Optional[str] = None,
+        evidence: str | None = None,
     ) -> dict:
         """Verify or reject a hypothesis.
 

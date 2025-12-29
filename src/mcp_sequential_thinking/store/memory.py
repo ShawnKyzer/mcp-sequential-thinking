@@ -4,11 +4,10 @@ This module provides a simple in-memory store for development
 and testing purposes. It implements the ThoughtChainStore interface.
 """
 
-from datetime import datetime
-from typing import Optional
+from datetime import UTC, datetime
 from uuid import UUID
 
-from mcp_sequential_thinking.models import ThoughtChain, ChainListItem
+from mcp_sequential_thinking.models import ChainListItem, ThoughtChain
 from mcp_sequential_thinking.store.base import ThoughtChainStore
 
 
@@ -31,15 +30,11 @@ class InMemoryThoughtChainStore(ThoughtChainStore):
             chain: The thought chain to save.
         """
         updated_chain = chain.model_copy(
-            update={
-                "metadata": chain.metadata.model_copy(
-                    update={"updated_at": datetime.utcnow()}
-                )
-            }
+            update={"metadata": chain.metadata.model_copy(update={"updated_at": datetime.now(UTC)})}
         )
         self._chains[chain.id] = updated_chain
 
-    async def get(self, chain_id: UUID) -> Optional[ThoughtChain]:
+    async def get(self, chain_id: UUID) -> ThoughtChain | None:
         """Retrieve a thought chain by ID.
 
         Args:

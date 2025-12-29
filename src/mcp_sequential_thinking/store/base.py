@@ -6,10 +6,9 @@ modules depend on abstractions, not concrete implementations.
 """
 
 from abc import ABC, abstractmethod
-from typing import Optional
 from uuid import UUID
 
-from mcp_sequential_thinking.models import ThoughtChain, ChainListItem
+from mcp_sequential_thinking.models import ChainListItem, ThoughtChain
 
 
 class ThoughtChainStore(ABC):
@@ -30,7 +29,7 @@ class ThoughtChainStore(ABC):
         pass
 
     @abstractmethod
-    async def get(self, chain_id: UUID) -> Optional[ThoughtChain]:
+    async def get(self, chain_id: UUID) -> ThoughtChain | None:
         """Retrieve a thought chain by ID.
 
         Args:

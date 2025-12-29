@@ -1,7 +1,8 @@
 """Unit tests for the FastMCP server."""
 
-import pytest
 from uuid import uuid4
+
+import pytest
 
 from mcp_sequential_thinking.server import create_server
 from mcp_sequential_thinking.store import InMemoryThoughtChainStore

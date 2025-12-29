@@ -1,7 +1,8 @@
 """Unit tests for the storage layer."""
 
-import pytest
 from uuid import uuid4
+
+import pytest
 
 from mcp_sequential_thinking.models import (
     Thought,

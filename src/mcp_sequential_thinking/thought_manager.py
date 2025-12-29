@@ -5,7 +5,7 @@ all operations on thought chains. It follows the Single Responsibility
 Principle by focusing solely on thought chain management logic.
 """
 
-from typing import Optional
+import logging
 from uuid import UUID
 
 from mcp_sequential_thinking.models import (
@@ -18,6 +18,8 @@ from mcp_sequential_thinking.models import (
     ThoughtChainMetadata,
 )
 from mcp_sequential_thinking.store.base import ThoughtChainStore
+
+logger = logging.getLogger(__name__)
 
 
 class ChainNotFoundError(Exception):
@@ -65,7 +67,7 @@ class ThoughtManager:
     async def create_chain(
         self,
         topic: str,
-        context: Optional[str] = None,
+        context: str | None = None,
     ) -> ThoughtChain:
         """Create a new thought chain.
 
@@ -76,9 +78,11 @@ class ThoughtManager:
         Returns:
             The newly created thought chain.
         """
+        logger.info("Creating new thought chain", extra={"topic": topic})
         metadata = ThoughtChainMetadata(topic=topic, context=context)
         chain = ThoughtChain(metadata=metadata)
         await self._store.save(chain)
+        logger.debug("Created thought chain", extra={"chain_id": str(chain.id)})
         return chain
 
     async def get_chain(self, chain_id: UUID) -> ThoughtChain:
@@ -95,6 +99,7 @@ class ThoughtManager:
         """
         chain = await self._store.get(chain_id)
         if chain is None:
+            logger.warning("Chain not found", extra={"chain_id": str(chain_id)})
             raise ChainNotFoundError(chain_id)
         return chain
 
@@ -102,7 +107,7 @@ class ThoughtManager:
         self,
         chain_id: UUID,
         thought_content: str,
-        step_number: Optional[int] = None,
+        step_number: int | None = None,
     ) -> ThoughtChain:
         """Add a thought to an existing chain.
 
@@ -122,6 +127,14 @@ class ThoughtManager:
 
         if step_number is None:
             step_number = chain.total_steps + 1
+
+        logger.debug(
+            "Adding thought to chain",
+            extra={
+                "chain_id": str(chain_id),
+                "step_number": step_number,
+            },
+        )
 
         thought = Thought(step_number=step_number, content=thought_content)
 
@@ -161,8 +174,7 @@ class ThoughtManager:
         revised_thought = thought.revise(revised_content)
 
         updated_thoughts = [
-            revised_thought if t.step_number == step_number else t
-            for t in chain.thoughts
+            revised_thought if t.step_number == step_number else t for t in chain.thoughts
         ]
 
         updated_chain = chain.model_copy(update={"thoughts": updated_thoughts})
@@ -201,9 +213,7 @@ class ThoughtManager:
             renumbered_thoughts = []
             for i, t in enumerate(remaining_thoughts, start=1):
                 if t.step_number != i:
-                    renumbered_thoughts.append(
-                        t.model_copy(update={"step_number": i})
-                    )
+                    renumbered_thoughts.append(t.model_copy(update={"step_number": i}))
                 else:
                     renumbered_thoughts.append(t)
             remaining_thoughts = renumbered_thoughts
@@ -216,7 +226,7 @@ class ThoughtManager:
         self,
         chain_id: UUID,
         branch_from_step: int,
-        branch_name: Optional[str] = None,
+        branch_name: str | None = None,
     ) -> ThoughtChain:
         """Create a branch from an existing chain.
 
@@ -240,8 +250,7 @@ class ThoughtManager:
                 raise ThoughtNotFoundError(chain_id, branch_from_step)
 
         copied_thoughts = [
-            t.model_copy() for t in parent_chain.thoughts
-            if t.step_number <= branch_from_step
+            t.model_copy() for t in parent_chain.thoughts if t.step_number <= branch_from_step
         ]
 
         topic = branch_name or f"{parent_chain.topic} (Branch from step {branch_from_step})"
@@ -260,9 +269,7 @@ class ThoughtManager:
         updated_parent_metadata = parent_chain.metadata.model_copy(
             update={"branches": [*parent_chain.metadata.branches, branch_chain.id]}
         )
-        updated_parent = parent_chain.model_copy(
-            update={"metadata": updated_parent_metadata}
-        )
+        updated_parent = parent_chain.model_copy(update={"metadata": updated_parent_metadata})
 
         await self._store.save(updated_parent)
         await self._store.save(branch_chain)
@@ -273,7 +280,7 @@ class ThoughtManager:
         self,
         chain_id: UUID,
         hypothesis_content: str,
-        based_on_steps: Optional[list[int]] = None,
+        based_on_steps: list[int] | None = None,
     ) -> Hypothesis:
         """Add a hypothesis to a chain.
 
@@ -295,9 +302,7 @@ class ThoughtManager:
             based_on_steps=based_on_steps or [],
         )
 
-        updated_chain = chain.model_copy(
-            update={"hypotheses": [*chain.hypotheses, hypothesis]}
-        )
+        updated_chain = chain.model_copy(update={"hypotheses": [*chain.hypotheses, hypothesis]})
         await self._store.save(updated_chain)
 
         return hypothesis
@@ -307,7 +312,7 @@ class ThoughtManager:
         chain_id: UUID,
         hypothesis_id: UUID,
         verified: bool,
-        evidence: Optional[str] = None,
+        evidence: str | None = None,
     ) -> Hypothesis:
         """Verify or reject a hypothesis.
 
@@ -336,8 +341,7 @@ class ThoughtManager:
             updated_hypothesis = hypothesis.reject(evidence)
 
         updated_hypotheses = [
-            updated_hypothesis if h.id == hypothesis_id else h
-            for h in chain.hypotheses
+            updated_hypothesis if h.id == hypothesis_id else h for h in chain.hypotheses
         ]
 
         updated_chain = chain.model_copy(update={"hypotheses": updated_hypotheses})
@@ -365,10 +369,7 @@ class ThoughtManager:
         if chain.thoughts:
             conclusion = chain.thoughts[-1].content
 
-        verified_count = sum(
-            1 for h in chain.hypotheses
-            if h.status == HypothesisStatus.VERIFIED
-        )
+        verified_count = sum(1 for h in chain.hypotheses if h.status == HypothesisStatus.VERIFIED)
 
         return ChainSummary(
             chain_id=chain.id,

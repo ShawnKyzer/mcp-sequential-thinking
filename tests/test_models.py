@@ -1,18 +1,19 @@
 """Unit tests for domain models."""
 
-import pytest
-from datetime import datetime
+from datetime import UTC, datetime, timezone
 from uuid import UUID
 
+import pytest
+
 from mcp_sequential_thinking.models import (
-    Thought,
-    ThoughtRevision,
+    ChainListItem,
+    ChainSummary,
     Hypothesis,
     HypothesisStatus,
+    Thought,
     ThoughtChain,
     ThoughtChainMetadata,
-    ChainSummary,
-    ChainListItem,
+    ThoughtRevision,
 )
 
 
@@ -196,7 +197,7 @@ class TestChainListItem:
         """Test creating a chain list item."""
         from uuid import uuid4
 
-        now = datetime.utcnow()
+        now = datetime.now(UTC)
         item = ChainListItem(
             chain_id=uuid4(),
             topic="Test topic",
