@@ -1,15 +1,16 @@
 """Unit tests for the ThoughtManager."""
 
-import pytest
 from uuid import uuid4
+
+import pytest
 
 from mcp_sequential_thinking.models import HypothesisStatus
 from mcp_sequential_thinking.store import InMemoryThoughtChainStore
 from mcp_sequential_thinking.thought_manager import (
-    ThoughtManager,
     ChainNotFoundError,
-    ThoughtNotFoundError,
     HypothesisNotFoundError,
+    ThoughtManager,
+    ThoughtNotFoundError,
 )
 
 
